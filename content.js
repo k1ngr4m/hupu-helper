@@ -534,7 +534,9 @@
     );
     for (const el of replyEls) {
       if (mainContentEl && mainContentEl.contains(el)) continue;
-      const text = (el.innerText || "").replace(/\s+/g, " ").trim();
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(".hupu-img-placeholder").forEach((ph) => ph.remove());
+      const text = (clone.textContent || "").replace(/\s+/g, " ").trim();
       if (text.length < 4 || seen.has(text)) continue;
       seen.add(text);
       replies.push(text.slice(0, 260));
