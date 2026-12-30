@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hupu Helper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="panel">
+    <header class="header">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>Hupu Helper</h1>
+      </div>
+      <span class="status" id="statusBadge">已开启</span>
+    </header>
+
+    <section class="group">
+      <div class="row-label">外观</div>
+      <div class="segmented" id="modeControl" role="radiogroup" aria-label="显示模式">
+        <button type="button" data-mode="dark">深色</button>
+        <button type="button" data-mode="auto">跟随系统</button>
+        <button type="button" data-mode="light">浅色</button>
+      </div>
+    </section>
+
+    <section class="group" id="themeGroup">
+      <div class="row-label">深色风格</div>
+      <div class="segmented" id="themeControl" role="radiogroup" aria-label="深色风格">
+        <button type="button" data-theme="charcoal">炭黑护眼</button>
+        <button type="button" data-theme="oled">纯粹 OLED</button>
+      </div>
+    </section>
+
+    <section class="group switches">
+      <label class="switch-row">
+        <span>图片柔光</span>
+        <input type="checkbox" id="dimImagesToggle" />
+        <span class="slider"></span>
+      </label>
+
+      <label class="switch-row">
+        <span>页内快捷按钮</span>
+        <input type="checkbox" id="showFabToggle" />
+        <span class="slider"></span>
+      </label>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
