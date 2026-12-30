@@ -35,6 +35,18 @@
 
     <section class="group switches">
       <label class="switch-row">
+        <span>引用转楼中楼</span>
+        <input type="checkbox" id="nestedQuotesToggle" />
+        <span class="slider"></span>
+      </label>
+
+      <label class="switch-row">
+        <span>自动加载图片</span>
+        <input type="checkbox" id="autoLoadImagesToggle" />
+        <span class="slider"></span>
+      </label>
+
+      <label class="switch-row">
         <span>图片柔光</span>
         <input type="checkbox" id="dimImagesToggle" />
         <span class="slider"></span>
@@ -45,6 +57,34 @@
         <input type="checkbox" id="showFabToggle" />
         <span class="slider"></span>
       </label>
+    </section>
+
+    <section class="group switches">
+      <label class="switch-row">
+        <span>AI 总结</span>
+        <input type="checkbox" id="aiSummaryToggle" />
+        <span class="slider"></span>
+      </label>
+
+      <div class="ai-config" id="aiConfigGroup">
+        <div class="field">
+          <label for="aiBaseUrl">OpenAI API 地址</label>
+          <input type="url" id="aiBaseUrl" placeholder="https://api.openai.com/v1" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="aiApiKey">API Key</label>
+          <input type="password" id="aiApiKey" placeholder="sk-..." spellcheck="false" />
+        </div>
+        <div class="field">
+          <div class="field-header">
+            <label for="aiModelSelect">模型</label>
+            <button type="button" id="fetchModelsBtn" class="mini-btn">获取模型</button>
+          </div>
+          <select id="aiModelSelect"></select>
+          <input type="text" id="aiModelCustom" class="hidden" placeholder="输入自定义模型名称" spellcheck="false" />
+          <div id="modelStatus" class="field-status hidden"></div>
+        </div>
+      </div>
     </section>
   </div>
   <script src="popup.js"></script>
